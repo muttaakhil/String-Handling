@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>String Handling</title>
+</head>
+<body>
+
+  <h2>String Handling</h2>
+  <label>Enter Name: </label>
+  <input type="text" id="name"><br><br>
+  <label>Enter Address: </label>
+  <input type="text" id="address"><br><br>
+  <button onclick="showOperations()">Submit</button>
+
+  <h3>Result:</h3>
+  <div id="output"></div>
+
+  <script>
+    function showOperations() {
+      let name = document.getElementById("name").value;
+      let address = document.getElementById("address").value;
+
+      let op = "";
+
+      // 1. Padding
+      op += "Name padded: " + name.padStart(10, "*") + "<br>";
+
+      // 2. Reverse
+      op += "Name reversed: " + [...name].reverse().join("") + "<br>";
+
+      // 3. Capitalize first letter
+      op += "Capitalize Name: " + name.charAt(0).toUpperCase() + name.slice(1) + "<br>";
+
+      // 4. String to Array
+      op += "Name as array: " + [...name] + "<br>";
+
+      // 5. Split with multiple delimiters
+      op += "Address split (comma/semicolon): " + address.split(/[,;]/) + "<br>";
+
+      // 6. includes()
+      op += "Name includes 'a': " + name.includes("a") + "<br>";
+
+      // 7. startsWith / endsWith
+      op += "Name starts with A: " + name.startsWith("A") + "<br>";
+      op += "Address ends with India: " + address.endsWith("India") + "<br>";
+
+      // 8. Replace
+      op += "Address replace 'Street' with 'St.': " + address.replace("Street", "St.") + "<br>";
+
+      document.getElementById("output").innerHTML = op;
+    }
+  </script>
+
+</body>
+</html>
